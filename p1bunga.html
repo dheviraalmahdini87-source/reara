@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraCare - Panduan Lengkap Perawatan Bunga</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #27ae60;
+            --accent-color: #e74c3c;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.9), rgba(39, 174, 96, 0.9)),
+                        url('https://picsum.photos/seed/flowers/1920/800') center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .btn-hero {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Section Styles */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        /* Flower Cards */
+        .flower-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .flower-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .flower-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .flower-card-body {
+            padding: 25px;
+        }
+
+        .flower-card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .care-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 5px;
+            color: var(--text-dark);
+        }
+
+        .care-badge i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+
+        /* Care Tips Section */
+        .tip-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateX(10px);
+        }
+
+        .tip-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .tip-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Flower Detail Modal */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .modal-title {
+            font-weight: bold;
+        }
+
+        .care-item {
+            padding: 15px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .care-item i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        /* Statistics Section */
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(39, 174, 96, 0.1));
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(46, 204, 113, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-widget h5 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .footer-widget ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-widget ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-widget ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-widget ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-flower1"></i>FloraCare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#flowers">Jenis Bunga</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tips">Tips Perawatan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">Statistik</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Panduan Lengkap Perawatan Bunga</h1>
+                        <p>Temukan tips dan trik terbaik untuk merawat berbagai jenis bunga kesayangan Anda</p>
+                        <div>
+                            <button class="btn btn-light btn-hero me-3" onclick="scrollToSection('flowers')">
+                                <i class="bi bi-flower2 me-2"></i>Jelajahi Bunga
+                            </button>
+                            <button class="btn btn-outline-light btn-hero" onclick="scrollToSection('tips')">
+                                <i class="bi bi-lightbulb me-2"></i>Tips Perawatan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Flowers Section -->
+    <section id="flowers" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Jenis Bunga Populer</h2>
+                <p class="section-subtitle">Pelajari cara perawatan untuk berbagai jenis bunga favorit</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Mawar -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flower-card" onclick="showFlowerDetail('Mawar')">
+                        <img src="mawar.jpg" alt="Mawar">
+                        <div class="flower-card-body">
+                            <h3 class="flower-card-title">Mawar</h3>
+                            <p class="text-muted">Simbol cinta dan keindahan yang abadi</p>
+                            <div class="mt-3">
+                                <span class="care-badge"><i class="bi bi-droplet"></i>Sedang</span>
+                                <span class="care-badge"><i class="bi bi-sun"></i>Cahaya Penuh</span>
+                                <span class="care-badge"><i class="bi bi-thermometer-half"></i>18-24°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anggrek -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flower-card" onclick="showFlowerDetail('Anggrek')">
+                        <img src="anggrek.jpg" alt="Anggrek">
+                        <div class="flower-card-body">
+                            <h3 class="flower-card-title">Anggrek</h3>
+                            <p class="text-muted">Bunga eksotis dengan keindahan memukau</p>
+                            <div class="mt-3">
+                                <span class="care-badge"><i class="bi bi-droplet"></i>Rendah</span>
+                                <span class="care-badge"><i class="bi bi-cloud-sun"></i>Cahaya Terfilter</span>
+                                <span class="care-badge"><i class="bi bi-thermometer-half"></i>20-28°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tulip -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flower-card" onclick="showFlowerDetail('Tulip')">
+                        <img src="tulip.jpg" alt="Tulip">
+                        <div class="flower-card-body">
+                            <h3 class="flower-card-title">Tulip</h3>
+                            <p class="text-muted">Keindahan musim semi yang memikat</p>
+                            <div class="mt-3">
+                                <span class="care-badge"><i class="bi bi-droplet"></i>Sedang</span>
+                                <span class="care-badge"><i class="bi bi-sun"></i>Cahaya Penuh</span>
+                                <span class="care-badge"><i class="bi bi-thermometer-half"></i>15-20°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lily -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flower-card" onclick="showFlowerDetail('Lily')">
+                        <img src="lily.jpg" alt="Lily">
+                        <div class="flower-card-body">
+                            <h3 class="flower-card-title">Lily</h3>
+                            <p class="text-muted">Kemurnian dan keanggunan dalam setiap kelopak</p>
+                            <div class="mt-3">
+                                <span class="care-badge"><i class="bi bi-droplet"></i>Tinggi</span>
+                                <span class="care-badge"><i class="bi bi-cloud-sun"></i>Cahaya Sebagian</span>
+                                <span class="care-badge"><i class="bi bi-thermometer-half"></i>16-22°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Melati -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="flower-card" onclick="showFlowerDetail('Melati')">
+                        <img src="melati.jpg" alt="Melati">
+                        <div class="flower-card-body">
+                            <h3 class="flower-card-title">Melati</h3>
+                            <p class="text-muted">Wangi memikat yang khas Indonesia</p>
+                            <div class="mt-3">
+                                <span class="care-badge"><i class="bi bi-droplet"></i>Sedang</span>
+                                <span class="care-badge"><i class="bi bi-sun"></i>Cahaya Penuh</span>
+                                <span class="care-badge"><i class="bi bi-thermometer-half"></i>22-30°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kamelia -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="flower-card" onclick="showFlowerDetail('Kamelia')">
+                        <img src="kamelia.jpg" alt="Kamelia">
+                        <div class="flower-card-body">
+                            <h3 class="flower-card-title">Kamelia</h3>
+                            <p class="text-muted">Keindahan abadi di musim dingin</p>
+                            <div class="mt-3">
+                                <span class="care-badge"><i class="bi bi-droplet"></i>Tinggi</span>
+                                <span class="care-badge"><i class="bi bi-cloud-sun"></i>Cahaya Sebagian</span>
+                                <span class="care-badge"><i class="bi bi-thermometer-half"></i>15-20°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Care Tips Section -->
+    <section id="tips" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Tips Perawatan Umum</h2>
+                <p class="section-subtitle">Panduan dasar untuk menjaga bunga Anda tetap segar</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="tip-card">
+                        <i class="bi bi-droplet-fill"></i>
+                        <h4>Penyiraman yang Tepat</h4>
+                        <p>Siram bunga secara teratur namun jangan berlebihan. Periksa kelembaban tanah dengan jari sebelum menyiram. Pastikan pot memiliki drainase yang baik.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="tip-card">
+                        <i class="bi bi-sun-fill"></i>
+                        <h4>Cahaya Matahari</h4>
+                        <p>Sebagian besar bunga membutuhkan cahaya matahari langsung 6-8 jam per hari. Letakkan di dekat jendela yang cerah atau gunakan lampu grow light jika diperlukan.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="tip-card">
+                        <i class="bi bi-scissors"></i>
+                        <h4>Pemangkasan Rutin</h4>
+                        <p>Potong bunga yang layu dan daun kuning secara teratur untuk merangsang pertumbuhan baru. Gunakan gunting tajam dan steril untuk mencegah infeksi.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="tip-card">
+                        <i class="bi bi-flower2"></i>
+                        <h4>Pemupukan Berkala</h4>
+                        <p>Beri pupuk cair setiap 2-4 minggu selama musim tanam. Gunakan pupuk khusus bunga dengan kandungan nitrogen, fosfor, dan kalium yang seimbang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">FloraCare dalam Angka</h2>
+                <p class="section-subtitle">Bergabung dengan ribuan pecinta bunga lainnya</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">Jenis Bunga</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="200">0</div>
+                        <div class="stat-label">Panduan Perawatan</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="10000">0</div>
+                        <div class="stat-label">Pengguna Aktif</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="98">0</div>
+                        <div class="stat-label">% Kepuasan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-subtitle">Punya pertanyaan? Kami siap membantu!</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nama Lengkap</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Subjek</label>
+                                <select class="form-select" required>
+                                    <option value="">Pilih Subjek</option>
+                                    <option>Konsultasi Perawatan</option>
+                                    <option>Identifikasi Bunga</option>
+                                    <option>Problem Solving</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Pesan</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+                                    <i class="bi bi-send me-2"></i>Kirim Pesan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-widget">
+                        <h5><i class="bi bi-flower1 me-2"></i>FloraCare</h5>
+                        <p>Panduan lengkap perawatan bunga untuk menjadikan taman Anda selalu indah dan sehat.</p>
+                        <div class="social-icons mt-3">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-widget">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="#home">Beranda</a></li>
+                            <li><a href="#flowers">Jenis Bunga</a></li>
+                            <li><a href="#tips">Tips Perawatan</a></li>
+                            <li><a href="#contact">Kontak</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-widget">
+                        <h5>Kategori Bunga</h5>
+                        <ul>
+                            <li><a href="#">Bunga Indoor</a></li>
+                            <li><a href="#">Bunga Outdoor</a></li>
+                            <li><a href="#">Bunga Hias</a></li>
+                            <li><a href="#">Bunga Langka</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <div class="footer-widget">
+                        <h5>Newsletter</h5>
+                        <p>Dapatkan tips perawatan bunga terbaru langsung di inbox Anda!</p>
+                        <form class="mt-3">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Email Anda">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: #34495e;">
+            
+            <div class="text-center">
+                <p>&copy; 2024 FloraCare. All rights reserved. Made with <i class="bi bi-heart-fill text-danger"></i> for flower lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flower Detail Modal -->
+    <div class="modal fade" id="flowerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Detail Perawatan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Content will be dynamically inserted -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary">Simpan Panduan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" onclick="scrollToTop()">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Flower care data
+        const flowerData = {
+            'Mawar': {
+                description: 'Mawar adalah bunga yang paling populer di dunia, simbol cinta dan keindahan.',
+                care: [
+                    { icon: 'bi-droplet', title: 'Penyiraman', detail: 'Siram 2-3 kali seminggu, pastikan tanah tetap lembab namun tidak basah' },
+                    { icon: 'bi-sun', title: 'Cahaya', detail: 'Butuh sinar matahari penuh minimal 6 jam per hari' },
+                    { icon: 'bi-thermometer-half', title: 'Suhu', detail: 'Suhu ideal 18-24°C dengan kelembaban 40-60%' },
+                    { icon: 'bi-scissors', title: 'Pemangkasan', detail: 'Potong bunga yang layu dan cabang yang tidak sehat setiap musim semi' },
+                    { icon: 'bi-flower2', title: 'Pemupukan', detail: 'Berikan pupuk NPK 10-10-10 setiap 4-6 minggu' }
+                ]
+            },
+            'Anggrek': {
+                description: 'Anggrek adalah bunga eksotis yang membutuhkan perawatan khusus namun sangat memuaskan.',
+                care: [
+                    { icon: 'bi-droplet', title: 'Penyiraman', detail: 'Siram seminggu sekali, biarkan media kering antara penyiraman' },
+                    { icon: 'bi-cloud-sun', title: 'Cahaya', detail: 'Cahaya terfilter atau sinar pagi, hindari sinar langsung' },
+                    { icon: 'bi-thermometer-half', title: 'Suhu', detail: 'Suhu ideal 20-28°C siang hari dan 15-20°C malam hari' },
+                    { icon: 'bi-wind', title: 'Kelembaban', detail: 'Kelembaban 50-70%, gunakan humidifier jika perlu' },
+                    { icon: 'bi-flower2', title: 'Pemupukan', detail: 'Pupuk khusus anggrek setiap 2 minggu saat pertumbuhan aktif' }
+                ]
+            },
+            'Tulip': {
+                description: 'Tulip adalah bunga musim semi yang indah dengan berbagai warna cerah.',
+                care: [
+                    { icon: 'bi-droplet', title: 'Penyiraman', detail: 'Siram secara teratur namun tidak berlebihan' },
+                    { icon: 'bi-sun', title: 'Cahaya', detail: 'Butuh sinar matahari penuh hingga setengah hari' },
+                    { icon: 'bi-thermometer-half', title: 'Suhu', detail: 'Suhu dingin 15-20°C, butuh periode dingin untuk berbunga' },
+                    { icon: 'bi-flower2', title: 'Pemupukan', detail: 'Berikan pupuk bulb saat menanam dan saat tunas muncul' },
+                    { icon: 'bi-archive', title: 'Penyimpanan', detail: 'Gali umbi setelah daun menguning, simpan di tempat kering' }
+                ]
+            },
+            'Lily': {
+                description: 'Lily menawarkan keindahan yang elegan dengan aroma yang memikat.',
+                care: [
+                    { icon: 'bi-droplet', title: 'Penyiraman', detail: 'Tetapkan tanah lembab, siram secara teratur' },
+                    { icon: 'bi-cloud-sun', title: 'Cahaya', detail: 'Cahaya matahari pagi, naungan di sore hari' },
+                    { icon: 'bi-thermometer-half', title: 'Suhu', detail: 'Suhu ideal 16-22°C dengan kelembaban tinggi' },
+                    { icon: 'bi-scissors', title: 'Pemangkasan', detail: 'Hapus bunga layu untuk mencegah pembentukan biji' },
+                    { icon: 'bi-flower2', title: 'Pemupukan', detail: 'Gunakan pupuk slow-release saat menanam' }
+                ]
+            },
+            'Melati': {
+                description: 'Melati adalah bunga nasional Indonesia dengan wangi yang khas dan memikat.',
+                care: [
+                    { icon: 'bi-droplet', title: 'Penyiraman', detail: 'Siram setiap hari di musim panas, kurangi di musim hujan' },
+                    { icon: 'bi-sun', title: 'Cahaya', detail: 'Butuh sinar matahari penuh minimal 6 jam' },
+                    { icon: 'bi-thermometer-half', title: 'Suhu', detail: 'Tumbuh baik di suhu hangat 22-30°C' },
+                    { icon: 'bi-scissors', title: 'Pemangkasan', detail: 'Pangkas setelah berbunga untuk merangsang bunga baru' },
+                    { icon: 'bi-flower2', title: 'Pemupukan', detail: 'Berikan pupuk kompos setiap 2 bulan' }
+                ]
+            },
+            'Kamelia': {
+                description: 'Kamelia adalah bunga evergreen yang indah dengan bentuk klasik.',
+                care: [
+                    { icon: 'bi-droplet', title: 'Penyiraman', detail: 'Tetapkan tanah lembab, hindari genangan air' },
+                    { icon: 'bi-cloud-sun', title: 'Cahaya', detail: 'Cahaya terfilter atau naungan sebagian' },
+                    { icon: 'bi-thermometer-half', title: 'Suhu', detail: 'Suhu sejuk 15-20°C, toleransi ringan terhadap beku' },
+                    { icon: 'bi-scissors', title: 'Pemangkasan', detail: 'Pangkas setelah berbunga untuk membentuk tanaman' },
+                    { icon: 'bi-flower2', title: 'Pemupukan', detail: 'Pupuk asam setiap bulan Maret-Juli' }
+                ]
+            }
+        };
+
+        // Show flower detail modal
+        function showFlowerDetail(flowerName) {
+            const data = flowerData[flowerName];
+            if (data) {
+                let careHTML = '';
+                data.care.forEach(item => {
+                    careHTML += `
+                        <div class="care-item">
+                            <div class="d-flex align-items-start">
+                                <i class="${item.icon}"></i>
+                                <div>
+                                    <h5>${item.title}</h5>
+                                    <p class="mb-0">${item.detail}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('modalTitle').textContent = `Panduan Perawatan ${flowerName}`;
+                document.getElementById('modalBody').innerHTML = `
+                    <p class="lead">${data.description}</p>
+                    <h5 class="mt-4 mb-3">Panduan Perawatan Lengkap:</h5>
+                    ${careHTML}
+                `;
+                
+                const modal = new bootstrap.Modal(document.getElementById('flowerModal'));
+                modal.show();
+            }
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Counter animation for statistics
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+
+        const countUp = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger counter animation when in viewport
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    countUp();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.getElementById('stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-dismissible fade show mt-3';
+            alert.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                Pesan Anda telah terkirim! Kami akan segera menghubungi Anda.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            this.appendChild(alert);
+            this.reset();
+            
+            // Remove alert after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
